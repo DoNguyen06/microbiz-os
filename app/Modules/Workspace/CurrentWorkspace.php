@@ -14,14 +14,24 @@ final class CurrentWorkspace
 {
     private ?Workspace $workspace = null;
 
-    public function set(Workspace $workspace): void
+    /** Role of the acting user in this workspace (null for system contexts such as jobs/tests). */
+    private ?WorkspaceRole $role = null;
+
+    public function set(Workspace $workspace, ?WorkspaceRole $role = null): void
     {
         $this->workspace = $workspace;
+        $this->role = $role;
     }
 
     public function clear(): void
     {
         $this->workspace = null;
+        $this->role = null;
+    }
+
+    public function role(): ?WorkspaceRole
+    {
+        return $this->role;
     }
 
     public function has(): bool

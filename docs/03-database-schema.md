@@ -25,19 +25,19 @@ erDiagram
 
 ## Bảng chính
 
-| Bảng | Vai trò | Ghi chú quan trọng |
-|---|---|---|
-| `users` | Người dùng | email unique không phân biệt hoa thường |
-| `workspaces` | Doanh nghiệp / tenant | `business_profile`, `base_currency`, `timezone` |
-| `workspace_members` | Ai thuộc workspace nào, vai trò gì | PK kép |
-| `accounts` | Nơi giữ tiền (két, ngân hàng, MoMo) | `opening_balance_minor` + ngày đầu kỳ |
-| `categories` | Danh mục thu/chi | seed theo hồ sơ kinh doanh |
-| `contacts` | Khách hàng / nhà cung cấp | |
-| `projects` | Dự án | gắn khách; `budget_minor` tùy chọn |
-| `transactions` | **Khoản thu / chi** (kinh tế) | `transaction_date` → doanh thu, lợi nhuận |
-| `cash_movements` | **Tiền thật vào/ra** | `occurred_on` → dòng tiền, số dư |
-| `audit_logs` | Nhật ký thay đổi | append-only, jsonb before/after |
-| `ai_usage_logs`, `ai_credit_ledger` | Phase 2 | token, chi phí, credit |
+| Bảng                                | Vai trò                             | Ghi chú quan trọng                              |
+| ----------------------------------- | ----------------------------------- | ----------------------------------------------- |
+| `users`                             | Người dùng                          | email unique không phân biệt hoa thường         |
+| `workspaces`                        | Doanh nghiệp / tenant               | `business_profile`, `base_currency`, `timezone` |
+| `workspace_members`                 | Ai thuộc workspace nào, vai trò gì  | PK kép                                          |
+| `accounts`                          | Nơi giữ tiền (két, ngân hàng, MoMo) | `opening_balance_minor` + ngày đầu kỳ           |
+| `categories`                        | Danh mục thu/chi                    | seed theo hồ sơ kinh doanh                      |
+| `contacts`                          | Khách hàng / nhà cung cấp           |                                                 |
+| `projects`                          | Dự án                               | gắn khách; `budget_minor` tùy chọn              |
+| `transactions`                      | **Khoản thu / chi** (kinh tế)       | `transaction_date` → doanh thu, lợi nhuận       |
+| `cash_movements`                    | **Tiền thật vào/ra**                | `occurred_on` → dòng tiền, số dư                |
+| `audit_logs`                        | Nhật ký thay đổi                    | append-only, jsonb before/after                 |
+| `ai_usage_logs`, `ai_credit_ledger` | Phase 2                             | token, chi phí, credit                          |
 
 ## Các bất biến (invariants) được DB đảm bảo
 
@@ -59,6 +59,7 @@ erDiagram
 **Chi phí:** Thuê mặt bằng (`rent`), Lương (`salary`), Nguyên vật liệu (`supplies`), Phần mềm (`software`), Đi lại (`transport`), Marketing (`marketing`), Khác (`other`).
 
 **Thu nhập theo hồ sơ:**
+
 - Small business: Bán hàng, Dịch vụ, Khác
 - Freelancer: Phí dự án, Retainer hằng tháng, Khác
 - Solo entrepreneur: Bán hàng online, Hoa hồng/Affiliate, Khác
