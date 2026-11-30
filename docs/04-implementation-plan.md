@@ -39,16 +39,18 @@ Ghi chú thay đổi so với thiết kế gốc: `users.id` giữ kiểu `bigin
 - [x] Feature test với fixture cố định (khóa ngày hôm nay), viewer đọc được, người ngoài 404; chạy trên SQLite và PostgreSQL
 - [ ] Xuất CSV báo cáo → Stage 4
 
-## Stage 3b — Quản trị hệ thống (`/admin`) — làm ngay sau Stage 3
+## Stage 3b — Quản trị hệ thống (`/admin`) ✅
 
 Admin hệ thống (chủ SaaS) **khác** owner/admin của từng doanh nghiệp.
 
-- Cờ `users.is_platform_admin` (chỉ bật bằng lệnh artisan), middleware riêng, bắt buộc 2FA.
-- Luôn xem được: người dùng, doanh nghiệp, loại hình, gói, hoạt động cuối, **số lượng** giao dịch (không xem nội dung), lượt dùng AI.
-- Thao tác: khóa/mở tài khoản, gửi lại email xác minh, hỗ trợ chuyển chủ sở hữu, nhật ký đăng nhập.
-- Xem số liệu tài chính **chỉ khi chủ doanh nghiệp cấp quyền hỗ trợ** (bảng `support_access_grants`, có hạn, chỉ đọc, mọi lần xem ghi audit log mà khách cũng thấy).
-- Thống kê tổng hợp toàn hệ thống (khách mới, tỷ lệ quay lại, phân bố loại hình) — không lộ dữ liệu từng doanh nghiệp.
-- Truy vấn `/admin` là lớp riêng, chỉ đọc, chủ động bỏ global scope chỉ cho metadata.
+- [x] Cờ `users.is_platform_admin`, chỉ bật bằng `php artisan microbiz:admin <email>` (`--revoke` để gỡ); không gán được qua form
+- [x] Middleware `EnsurePlatformAdmin`: người ngoài nhận 404; admin chưa bật 2FA bị chuyển tới Bảo mật (`ADMIN_REQUIRE_2FA`)
+- [x] Tổng quan hệ thống: người dùng, đã xác minh, mới 30 ngày, bị khóa, doanh nghiệp theo loại hình, hoạt động 30 ngày, tổng **số lượng** giao dịch, đăng ký theo tuần — không có số tiền
+- [x] Người dùng: tìm kiếm, trạng thái (xác minh, 2FA), khóa có lý do / mở khóa, gửi lại email xác minh; không khóa được chính mình hay admin khác; người bị khóa bị đăng xuất ở request kế tiếp
+- [x] Doanh nghiệp: danh sách + chi tiết (chủ, thành viên, số giao dịch, hoạt động cuối)
+- [x] Quyền hỗ trợ do **chủ doanh nghiệp** cấp ở trang **Hỗ trợ** (24 giờ, thu hồi được, tự hết hạn); chỉ owner/admin của doanh nghiệp cấp được
+- [x] Mọi lần admin xem số liệu được ghi vào `platform_audit_logs` **và** nhật ký của doanh nghiệp — chủ doanh nghiệp thấy ai đã xem, lúc nào
+- [ ] Sau này: lượt dùng AI (Stage 6), gói cước (Stage 5), hỗ trợ chuyển chủ sở hữu, nhật ký đăng nhập
 
 ## Stage 4 — Khách hàng, Dự án, CSV
 

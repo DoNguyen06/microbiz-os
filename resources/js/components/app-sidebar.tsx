@@ -6,8 +6,12 @@ import {
     FileText,
     LayoutDashboard,
     Plus,
+    LifeBuoy,
+    ShieldCheck,
     Wallet,
 } from 'lucide-react';
+import { overview as adminOverview } from '@/routes/admin';
+import { show as supportShow } from '@/routes/workspace/support';
 import AppLogo from '@/components/app-logo';
 import { NavMain } from '@/components/nav-main';
 import { NavUser } from '@/components/nav-user';
@@ -110,7 +114,7 @@ function WorkspaceSwitcher() {
 
 export function AppSidebar() {
     const t = useT();
-    const { workspace } = usePage().props;
+    const { workspace, auth } = usePage().props;
 
     const ws = workspace ? { workspace: workspace.slug } : null;
     const mainNavItems: NavItem[] = ws
@@ -127,7 +131,15 @@ export function AppSidebar() {
               },
               { title: t('nav_cash_flow'), href: cashFlow(ws), icon: Wallet },
               { title: t('nav_reports'), href: reports(ws), icon: FileText },
+              {
+                  title: t('nav_support'),
+                  href: supportShow(ws),
+                  icon: LifeBuoy,
+              },
           ]
+        : [];
+    const adminNavItems: NavItem[] = auth.user?.is_platform_admin
+        ? [{ title: t('nav_admin'), href: adminOverview(), icon: ShieldCheck }]
         : [];
 
     return (
@@ -146,7 +158,12 @@ export function AppSidebar() {
             </SidebarHeader>
 
             <SidebarContent>
-                <NavMain items={mainNavItems} label={t('nav_section')} />
+                {mainNavItems.length > 0 && (
+                    <NavMain items={mainNavItems} label={t('nav_section')} />
+                )}
+                {adminNavItems.length > 0 && (
+                    <NavMain items={adminNavItems} label={t('nav_admin')} />
+                )}
             </SidebarContent>
 
             <SidebarFooter>

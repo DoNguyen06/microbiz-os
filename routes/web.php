@@ -1,13 +1,18 @@
 <?php
 
+use App\Http\Controllers\Admin\OverviewController;
+use App\Http\Controllers\Admin\UserController as AdminUserController;
+use App\Http\Controllers\Admin\WorkspaceController as AdminWorkspaceController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\OnboardingController;
 use App\Http\Controllers\Workspace\CashFlowController;
 use App\Http\Controllers\Workspace\CashMovementController;
 use App\Http\Controllers\Workspace\DashboardController;
 use App\Http\Controllers\Workspace\ReportController;
+use App\Http\Controllers\Workspace\SupportAccessController;
 use App\Http\Controllers\Workspace\TransactionController;
 use App\Http\Controllers\Workspace\TransactionPaymentController;
+use App\Http\Middleware\EnsurePlatformAdmin;
 use App\Http\Middleware\ResolveCurrentWorkspace;
 use Illuminate\Support\Facades\Route;
 
@@ -38,7 +43,25 @@ Route::middleware(['auth', 'verified'])->group(function () {
 
             Route::post('transfers', [CashMovementController::class, 'transfer'])->name('transfers.store');
             Route::post('owner-movements', [CashMovementController::class, 'owner'])->name('owner-movements.store');
+
+            Route::get('settings/support', [SupportAccessController::class, 'show'])->name('support.show');
+            Route::post('settings/support', [SupportAccessController::class, 'store'])->name('support.grant');
+            Route::delete('settings/support', [SupportAccessController::class, 'destroy'])->name('support.revoke');
         });
 });
+
+// Platform administration (the SaaS operator). 404 for everyone else; 2FA required.
+Route::middleware(['auth', 'verified', EnsurePlatformAdmin::class])
+    ->prefix('admin')
+    ->name('admin.')
+    ->group(function () {
+        Route::get('/', OverviewController::class)->name('overview');
+        Route::get('users', [AdminUserController::class, 'index'])->name('users.index');
+        Route::post('users/{user}/suspend', [AdminUserController::class, 'suspend'])->name('users.suspend');
+        Route::post('users/{user}/unsuspend', [AdminUserController::class, 'unsuspend'])->name('users.unsuspend');
+        Route::post('users/{user}/verification', [AdminUserController::class, 'resendVerification'])->name('users.verification');
+        Route::get('workspaces', [AdminWorkspaceController::class, 'index'])->name('workspaces.index');
+        Route::get('workspaces/{workspace}', [AdminWorkspaceController::class, 'show'])->name('workspaces.show');
+    });
 
 require __DIR__.'/settings.php';

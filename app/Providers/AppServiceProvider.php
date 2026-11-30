@@ -31,6 +31,9 @@ class AppServiceProvider extends ServiceProvider
 
         // Viewers can read and export; everyone else in the workspace can record money.
         Gate::define('write-ledger', fn (User $user): bool => app(CurrentWorkspace::class)->role()?->canWriteFinancialData() ?? false);
+
+        // Owners and admins of a business manage its settings (e.g. support access).
+        Gate::define('manage-workspace', fn (User $user): bool => app(CurrentWorkspace::class)->role()?->canManageWorkspace() ?? false);
     }
 
     /**
