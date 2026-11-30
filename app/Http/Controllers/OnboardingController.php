@@ -37,6 +37,6 @@ class OnboardingController extends Controller
             ],
         );
 
-        return to_route('workspace.transactions.index', ['workspace' => $workspace->slug]);
+        return to_route('workspace.dashboard', ['workspace' => $workspace->slug]);
     }
 }

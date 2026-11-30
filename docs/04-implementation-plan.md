@@ -30,12 +30,25 @@ Ghi chú thay đổi so với thiết kế gốc: `users.id` giữ kiểu `bigin
 - [x] Feature test: onboarding, nhập liệu, lỗi form, thanh toán, hủy, phân quyền viewer, cô lập tenant qua HTTP
 - [ ] Còn lại: dịch các trang đăng nhập/cài đặt của starter kit sang tiếng Việt; nút đổi ngôn ngữ trong Cài đặt
 
-## Stage 3 — Dashboard, Dòng tiền, Báo cáo
+## Stage 3 — Dashboard, Dòng tiền, Báo cáo ✅
 
-- `FinancialSummaryQuery`, `CashFlowQuery`, `CategoryBreakdownQuery` (SQL aggregate, số nguyên).
-- `TransferFunds`, `OwnerContribution`, `OwnerWithdrawal`.
-- Dashboard theo hồ sơ kinh doanh; báo cáo ngày/tuần/tháng.
-- Test so khớp kết quả với bộ test tham chiếu TypeScript (cùng fixture).
+- [x] Tổng quan: Doanh thu · Chi phí · Lợi nhuận ước tính · Số dư tiền (4 khái niệm tách biệt, có chú giải), so sánh tháng trước, khách còn nợ / bạn còn nợ, cảnh báo quá hạn, biểu đồ thu–chi 6 tháng (có dạng bảng), giao dịch gần đây, số dư từng tài khoản
+- [x] Theo hồ sơ: freelancer / solo → lợi nhuận theo dự án; kinh doanh nhỏ → khoản cần theo dõi
+- [x] Dòng tiền: tiền vào/ra/ròng, đầu kỳ → cuối kỳ, góp/rút vốn, chuyển nội bộ (không tính), biểu đồ 6 tháng, biến động tiền
+- [x] Báo cáo ngày/tuần/tháng: tóm tắt + cơ cấu doanh thu/chi phí theo danh mục; lưu ý "không thay thế kế toán/thuế"
+- [x] Feature test với fixture cố định (khóa ngày hôm nay), viewer đọc được, người ngoài 404; chạy trên SQLite và PostgreSQL
+- [ ] Xuất CSV báo cáo → Stage 4
+
+## Stage 3b — Quản trị hệ thống (`/admin`) — làm ngay sau Stage 3
+
+Admin hệ thống (chủ SaaS) **khác** owner/admin của từng doanh nghiệp.
+
+- Cờ `users.is_platform_admin` (chỉ bật bằng lệnh artisan), middleware riêng, bắt buộc 2FA.
+- Luôn xem được: người dùng, doanh nghiệp, loại hình, gói, hoạt động cuối, **số lượng** giao dịch (không xem nội dung), lượt dùng AI.
+- Thao tác: khóa/mở tài khoản, gửi lại email xác minh, hỗ trợ chuyển chủ sở hữu, nhật ký đăng nhập.
+- Xem số liệu tài chính **chỉ khi chủ doanh nghiệp cấp quyền hỗ trợ** (bảng `support_access_grants`, có hạn, chỉ đọc, mọi lần xem ghi audit log mà khách cũng thấy).
+- Thống kê tổng hợp toàn hệ thống (khách mới, tỷ lệ quay lại, phân bố loại hình) — không lộ dữ liệu từng doanh nghiệp.
+- Truy vấn `/admin` là lớp riêng, chỉ đọc, chủ động bỏ global scope chỉ cho metadata.
 
 ## Stage 4 — Khách hàng, Dự án, CSV
 

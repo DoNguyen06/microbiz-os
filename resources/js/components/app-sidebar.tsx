@@ -1,5 +1,13 @@
 import { Link, usePage } from '@inertiajs/react';
-import { ArrowLeftRight, Check, ChevronsUpDown, Plus } from 'lucide-react';
+import {
+    ArrowLeftRight,
+    Check,
+    ChevronsUpDown,
+    FileText,
+    LayoutDashboard,
+    Plus,
+    Wallet,
+} from 'lucide-react';
 import AppLogo from '@/components/app-logo';
 import { NavMain } from '@/components/nav-main';
 import { NavUser } from '@/components/nav-user';
@@ -24,6 +32,11 @@ import { useT } from '@/lib/i18n';
 import type { MsgKey } from '@/lib/i18n';
 import { dashboard } from '@/routes';
 import { create as onboarding } from '@/routes/onboarding';
+import {
+    cashFlow,
+    dashboard as dashboardPage,
+    reports,
+} from '@/routes/workspace';
 import { index as transactionsIndex } from '@/routes/workspace/transactions';
 import type { NavItem } from '@/types';
 
@@ -68,7 +81,7 @@ function WorkspaceSwitcher() {
                         {workspaces.map((w) => (
                             <DropdownMenuItem key={w.slug} asChild>
                                 <Link
-                                    href={transactionsIndex.url({
+                                    href={dashboardPage.url({
                                         workspace: w.slug,
                                     })}
                                 >
@@ -99,13 +112,21 @@ export function AppSidebar() {
     const t = useT();
     const { workspace } = usePage().props;
 
-    const mainNavItems: NavItem[] = workspace
+    const ws = workspace ? { workspace: workspace.slug } : null;
+    const mainNavItems: NavItem[] = ws
         ? [
               {
+                  title: t('nav_dashboard'),
+                  href: dashboardPage(ws),
+                  icon: LayoutDashboard,
+              },
+              {
                   title: t('nav_transactions'),
-                  href: transactionsIndex({ workspace: workspace.slug }),
+                  href: transactionsIndex(ws),
                   icon: ArrowLeftRight,
               },
+              { title: t('nav_cash_flow'), href: cashFlow(ws), icon: Wallet },
+              { title: t('nav_reports'), href: reports(ws), icon: FileText },
           ]
         : [];
 

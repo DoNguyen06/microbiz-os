@@ -115,6 +115,24 @@ export function formatMoney(
 }
 
 /** Plain number for pre-filling inputs, e.g. "1.500.000". */
+/** Compact axis labels: "12,5 tr" / "850k" / "1,2 tỷ" (display only). */
+export function formatCompact(
+    minor: number,
+    currency: CurrencyCode,
+    locale: Locale,
+): string {
+    const major = minor / 10 ** CURRENCY_EXPONENT[currency]; // display-only conversion
+    const abs = Math.abs(major);
+    const nf = new Intl.NumberFormat(intlLocale(locale), {
+        maximumFractionDigits: 1,
+    });
+    const [b, m, k] = locale === 'vi' ? [' tỷ', ' tr', 'k'] : ['B', 'M', 'K'];
+    if (abs >= 1e9) return `${nf.format(major / 1e9)}${b}`;
+    if (abs >= 1e6) return `${nf.format(major / 1e6)}${m}`;
+    if (abs >= 1e3) return `${nf.format(major / 1e3)}${k}`;
+    return nf.format(major);
+}
+
 export function formatPlain(
     minor: number,
     currency: CurrencyCode,

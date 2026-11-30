@@ -29,7 +29,7 @@ it('creates a business with categories, accounts and opening balances', function
     ]);
 
     $workspace = Workspace::firstOrFail();
-    $response->assertRedirect(route('workspace.transactions.index', ['workspace' => $workspace->slug]));
+    $response->assertRedirect(route('workspace.dashboard', ['workspace' => $workspace->slug]));
     expect($workspace->slug)->toBe('moc-coffee')
         ->and($workspace->roleOf($user))->toBe(WorkspaceRole::Owner);
 
@@ -40,7 +40,7 @@ it('creates a business with categories, accounts and opening balances', function
     });
 
     // the dashboard now lands on this business
-    $this->get(route('dashboard'))->assertRedirect(route('workspace.transactions.index', ['workspace' => 'moc-coffee']));
+    $this->get(route('dashboard'))->assertRedirect(route('workspace.dashboard', ['workspace' => 'moc-coffee']));
 });
 
 it('rejects an unreadable opening balance', function () {

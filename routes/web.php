@@ -2,7 +2,10 @@
 
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\OnboardingController;
+use App\Http\Controllers\Workspace\CashFlowController;
 use App\Http\Controllers\Workspace\CashMovementController;
+use App\Http\Controllers\Workspace\DashboardController;
+use App\Http\Controllers\Workspace\ReportController;
 use App\Http\Controllers\Workspace\TransactionController;
 use App\Http\Controllers\Workspace\TransactionPaymentController;
 use App\Http\Middleware\ResolveCurrentWorkspace;
@@ -22,7 +25,11 @@ Route::middleware(['auth', 'verified'])->group(function () {
         ->middleware(ResolveCurrentWorkspace::class)
         ->name('workspace.')
         ->group(function () {
-            Route::get('/', fn () => to_route('workspace.transactions.index'))->name('home');
+            Route::get('/', fn () => to_route('workspace.dashboard'))->name('home');
+
+            Route::get('dashboard', DashboardController::class)->name('dashboard');
+            Route::get('cash-flow', CashFlowController::class)->name('cash-flow');
+            Route::get('reports', ReportController::class)->name('reports');
 
             Route::get('transactions', [TransactionController::class, 'index'])->name('transactions.index');
             Route::post('transactions', [TransactionController::class, 'store'])->name('transactions.store');

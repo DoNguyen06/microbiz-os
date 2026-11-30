@@ -3,16 +3,15 @@
 namespace App\Http\Controllers\Workspace;
 
 use App\Http\Controllers\Controller;
+use App\Http\Presenters\TransactionPresenter;
 use App\Http\Requests\Workspace\StoreTransactionRequest;
 use App\Modules\Contacts\Models\Contact;
 use App\Modules\Ledger\Actions\RecordTransaction;
 use App\Modules\Ledger\Actions\VoidTransaction;
 use App\Modules\Ledger\Domain\DateRange;
-use App\Modules\Ledger\Domain\Money;
 use App\Modules\Ledger\Domain\PaymentStatus;
 use App\Modules\Ledger\Domain\TransactionKind;
 use App\Modules\Ledger\Models\Account;
-use App\Modules\Ledger\Models\CashMovement;
 use App\Modules\Ledger\Models\Category;
 use App\Modules\Ledger\Models\Transaction;
 use App\Modules\Ledger\Queries\LedgerQueries;
@@ -40,7 +39,7 @@ class TransactionController extends Controller
         $range = DateRange::month($month);
 
         $query = Transaction::query()
-            ->with(['category:id,name', 'contact:id,name', 'project:id,name', 'payments' => fn ($q) => $q->with('account:id,name')->orderBy('occurred_on')])
+            ->with(TransactionPresenter::with())
             ->when(! $showVoided, fn (Builder $q) => $q->live())
             ->when($filter === 'open',
                 fn (Builder $q) => $q->live()->where('payment_status', '!=', PaymentStatus::Paid),
@@ -58,15 +57,15 @@ class TransactionController extends Controller
             ->orderByDesc('created_at')
             ->limit(500);
 
-        $transactions = $query->get()->map(fn (Transaction $t) => $this->present($t));
+        $transactions = $query->get()->map(fn (Transaction $t) => TransactionPresenter::present($t));
 
         $live = $transactions->whereNull('voided_at');
 
         return Inertia::render('transactions/index', [
             'transactions' => $transactions->values(),
             'totals' => [
-                'income' => $this->sum($live->where('kind', 'income')->pluck('amount_minor')->all()),
-                'expense' => $this->sum($live->where('kind', 'expense')->pluck('amount_minor')->all()),
+                'income' => TransactionPresenter::sum($live->where('kind', 'income')->pluck('amount_minor')->all()),
+                'expense' => TransactionPresenter::sum($live->where('kind', 'expense')->pluck('amount_minor')->all()),
             ],
             'filters' => ['month' => $month, 'filter' => $filter, 'q' => $search, 'voided' => $showVoided],
             'options' => [
@@ -110,45 +109,5 @@ class TransactionController extends Controller
         Inertia::flash('toast', ['type' => 'success', 'message' => __('ledger.toasts.voided')]);
 
         return back();
-    }
-
-    /** @return array<string, mixed> */
-    private function present(Transaction $t): array
-    {
-        $paid = $this->sum($t->payments->pluck('amount_minor')->all());
-
-        return [
-            'id' => $t->id,
-            'kind' => $t->kind->value,
-            'amount_minor' => $t->amount_minor,
-            'paid_minor' => $paid,
-            'outstanding_minor' => $t->isVoided() ? 0 : max(0, $t->amount_minor - $paid),
-            'payment_status' => $t->payment_status->value,
-            'date' => $t->transaction_date,
-            'due_date' => $t->due_date,
-            'description' => $t->description,
-            'category' => $t->category?->name,
-            'contact' => $t->contact?->name,
-            'project' => $t->project?->name,
-            'voided_at' => $t->voided_at?->toIso8601String(),
-            'void_reason' => $t->void_reason,
-            'payments' => $t->payments->map(fn (CashMovement $m) => [
-                'id' => $m->id,
-                'amount_minor' => $m->amount_minor,
-                'date' => $m->occurred_on,
-                'account' => $m->account?->name,
-            ])->values(),
-        ];
-    }
-
-    /** @param  array<int, mixed>  $values */
-    private function sum(array $values): int
-    {
-        $total = 0;
-        foreach ($values as $v) {
-            $total = Money::add($total, (int) $v);
-        }
-
-        return $total;
     }
 }

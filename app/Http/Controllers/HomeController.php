@@ -25,6 +25,6 @@ class HomeController extends Controller
         $remembered = $request->session()->get('current_workspace');
         $slug = $slugs->contains($remembered) ? $remembered : $slugs->first();
 
-        return to_route('workspace.transactions.index', ['workspace' => $slug]);
+        return to_route('workspace.dashboard', ['workspace' => $slug]);
     }
 }
