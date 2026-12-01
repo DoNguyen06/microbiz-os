@@ -62,12 +62,18 @@ Admin hệ thống (chủ SaaS) **khác** owner/admin của từng doanh nghiệ
 - [x] `php artisan db:seed --class=DemoSeeder`: 6 tháng dữ liệu mẫu cho "Mộc Coffee (demo)" và "Linh Studio (demo)"
 - [ ] Sau này: xuất CSV chạy nền (queue) khi dữ liệu rất lớn
 
-## Stage 5 — Hardening & Deploy
+## Stage 5 — Hardening & Deploy (phần trong code ✅)
 
-- Security review (OWASP ASVS L1), rate limit, PostgreSQL RLS (tùy chọn), backup/restore.
-- PWA: manifest, service worker, offline shell.
-- Billing (plans/subscriptions), monitoring (Sentry), log.
-- Deploy VPS/Forge, staging + production.
+- [x] Rà soát bảo mật; sửa lỗi xóa tài khoản (chủ doanh nghiệp bị lỗi 500 do khóa ngoại) — `DeleteUserAccount`
+- [x] Header bảo mật (`SecurityHeaders`), giới hạn tần suất đăng ký / email đặt lại / xác minh (`ThrottleSensitiveRoutes`), giới hạn chung 300 req/phút/người
+- [x] Sao lưu `microbiz:backup` (pg_dump, giữ 14 ngày, off-site tùy chọn), lên lịch 02:30 hằng đêm + trước mỗi deploy; đã thử khôi phục khớp 100%
+- [x] PWA: manifest, icon (192/512/maskable/apple), service worker (không bao giờ cache số liệu), trang offline
+- [x] Tài liệu triển khai + mẫu cấu hình: `docs/05-deployment.md`, `deploy/` (env production, nginx, supervisor, deploy.sh không downtime)
+- [ ] Chọn hạ tầng & tên miền, deploy staging + production
+- [ ] Gói cước & thanh toán (cần chọn cổng: Stripe / VNPay / MoMo / PayOS)
+- [ ] PostgreSQL Row-Level Security (lớp phòng thủ thứ hai)
+- [ ] Mời thành viên, chuyển quyền chủ sở hữu
+- [ ] Theo dõi lỗi (Sentry/Flare), giám sát uptime
 
 ## Stage 6 — AI (sau khi lõi ổn định)
 

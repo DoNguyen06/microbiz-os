@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Settings;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Settings\ProfileDeleteRequest;
 use App\Http\Requests\Settings\ProfileUpdateRequest;
+use App\Modules\Workspace\Actions\DeleteUserAccount;
 use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -50,9 +51,13 @@ class ProfileController extends Controller
     {
         $user = $request->user();
 
+        // Fails with a form error if they own a business other people still use.
+        $deleter = app(DeleteUserAccount::class);
+        $deleter->assertDeletable($user);
+
         Auth::logout();
 
-        $user->delete();
+        $deleter->handle($user);
 
         $request->session()->invalidate();
         $request->session()->regenerateToken();

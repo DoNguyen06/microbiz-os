@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="vi">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <meta name="theme-color" content="#0f766e" />
+        <title>Mất kết nối — MicroBiz OS</title>
+        <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+        <style>
+            :root {
+                color-scheme: light dark;
+            }
+            body {
+                margin: 0;
+                min-height: 100vh;
+                display: grid;
+                place-items: center;
+                padding: 24px;
+                font-family:
+                    system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+                background: #fafafa;
+                color: #171717;
+            }
+            @media (prefers-color-scheme: dark) {
+                body {
+                    background: #0a0a0a;
+                    color: #f5f5f5;
+                }
+                p {
+                    color: #a3a3a3;
+                }
+            }
+            main {
+                max-width: 360px;
+                text-align: center;
+            }
+            img {
+                width: 64px;
+                height: 64px;
+            }
+            h1 {
+                font-size: 20px;
+                margin: 16px 0 8px;
+            }
+            p {
+                color: #525252;
+                line-height: 1.5;
+                margin: 0 0 20px;
+            }
+            button {
+                font: inherit;
+                padding: 10px 18px;
+                border-radius: 10px;
+                border: 0;
+                background: #0f766e;
+                color: #fff;
+                cursor: pointer;
+            }
+        </style>
+    </head>
+    <body>
+        <main>
+            <img src="/icons/icon-192.png" alt="" />
+            <h1>Bạn đang mất kết nối mạng</h1>
+            <p>
+                MicroBiz cần Internet để hiển thị số liệu mới nhất và lưu giao
+                dịch an toàn. Hãy kiểm tra kết nối rồi thử lại.
+            </p>
+            <p lang="en" style="font-size: 13px">
+                You are offline. MicroBiz needs a connection to show up-to-date
+                figures and save transactions safely.
+            </p>
+            <button type="button" onclick="location.reload()">Thử lại</button>
+        </main>
+    </body>
+</html>

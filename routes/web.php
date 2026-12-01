@@ -30,7 +30,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
 
     // Everything inside a business. ResolveCurrentWorkspace returns 404 for non-members.
     Route::prefix('w/{workspace}')
-        ->middleware(ResolveCurrentWorkspace::class)
+        ->middleware([ResolveCurrentWorkspace::class, 'throttle:app'])
         ->name('workspace.')
         ->group(function () {
             Route::get('/', fn () => to_route('workspace.dashboard'))->name('home');
@@ -68,7 +68,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
 });
 
 // Platform administration (the SaaS operator). 404 for everyone else; 2FA required.
-Route::middleware(['auth', 'verified', EnsurePlatformAdmin::class])
+Route::middleware(['auth', 'verified', EnsurePlatformAdmin::class, 'throttle:app'])
     ->prefix('admin')
     ->name('admin.')
     ->group(function () {

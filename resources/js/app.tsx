@@ -38,3 +38,12 @@ void createInertiaApp({
 
 // This will set light / dark mode on load...
 initializeTheme();
+
+// Installable app (PWA). Only in production builds, so development never serves stale assets.
+if (import.meta.env.PROD && 'serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+        navigator.serviceWorker.register('/sw.js').catch(() => {
+            // Not fatal: the app works without it.
+        });
+    });
+}

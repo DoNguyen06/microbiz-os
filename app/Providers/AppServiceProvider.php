@@ -5,9 +5,12 @@ namespace App\Providers;
 use App\Models\User;
 use App\Modules\Workspace\CurrentWorkspace;
 use Carbon\CarbonImmutable;
+use Illuminate\Cache\RateLimiting\Limit;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Date;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Gate;
+use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Validation\Rules\Password;
 
@@ -31,6 +34,9 @@ class AppServiceProvider extends ServiceProvider
 
         // Viewers can read and export; everyone else in the workspace can record money.
         Gate::define('write-ledger', fn (User $user): bool => app(CurrentWorkspace::class)->role()?->canWriteFinancialData() ?? false);
+
+        // Generous per-user ceiling for the app itself; stops scripted abuse, never a real person.
+        RateLimiter::for('app', fn (Request $request) => Limit::perMinute(300)->by((string) ($request->user()?->getKey() ?? $request->ip())));
 
         // Owners and admins of a business manage its settings (e.g. support access).
         Gate::define('manage-workspace', fn (User $user): bool => app(CurrentWorkspace::class)->role()?->canManageWorkspace() ?? false);
