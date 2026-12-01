@@ -23,9 +23,6 @@ Laravel 13 · Inertia 3 + React 19 + TypeScript + Tailwind 4 · PostgreSQL · Pe
 | `docs/`                                     | PRD, kiến trúc, schema, kế hoạch                                                                                 |
 | `prototype/`                                | Prototype UI tương tác (Vite + React, dữ liệu mẫu) — nguồn để port giao diện ở Stage 2–3                         |
 
-
-```
-
 ## Kiểm tra chất lượng
 
 ```powershell
