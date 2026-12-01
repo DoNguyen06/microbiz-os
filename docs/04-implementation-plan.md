@@ -69,8 +69,9 @@ Admin hệ thống (chủ SaaS) **khác** owner/admin của từng doanh nghiệ
 - [x] Sao lưu `microbiz:backup` (pg_dump, giữ 14 ngày, off-site tùy chọn), lên lịch 02:30 hằng đêm + trước mỗi deploy; đã thử khôi phục khớp 100%
 - [x] PWA: manifest, icon (192/512/maskable/apple), service worker (không bao giờ cache số liệu), trang offline
 - [x] Tài liệu triển khai + mẫu cấu hình: `docs/05-deployment.md`, `deploy/` (env production, nginx, supervisor, deploy.sh không downtime)
-- [ ] Chọn hạ tầng & tên miền, deploy staging + production
-- [ ] Gói cước & thanh toán (cần chọn cổng: Stripe / VNPay / MoMo / PayOS)
+- [x] Quyết định (12/2026): **giai đoạn đầu chạy miễn phí** cho người dùng; hạ tầng 0 đồng — Oracle Cloud Always Free + DuckDNS + Brevo + Oracle Object Storage ([06-free-hosting.md](06-free-hosting.md)); `deploy/setup-server.sh` cài máy chủ một lệnh, `deploy.yml` tự deploy sau khi CI xanh
+- [ ] Tạo VM, tên miền, email, bucket sao lưu (người dùng làm theo 06-free-hosting.md), rồi deploy lần đầu
+- [ ] Gói cước & thanh toán — **để sau**, khi bắt đầu thu phí (cổng: Stripe / VNPay / MoMo / PayOS)
 - [ ] PostgreSQL Row-Level Security (lớp phòng thủ thứ hai)
 - [ ] Mời thành viên, chuyển quyền chủ sở hữu
 - [ ] Theo dõi lỗi (Sentry/Flare), giám sát uptime

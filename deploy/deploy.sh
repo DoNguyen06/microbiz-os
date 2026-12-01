@@ -11,7 +11,7 @@
 set -euo pipefail
 
 APP=/var/www/microbiz
-REPO=https://github.com/DoNguyen06/microbiz-os.git
+REPO=${REPO:-https://github.com/DoNguyen06/microbiz-os.git}
 REF=${1:-main}
 RELEASE=$APP/releases/$(date +%Y%m%d%H%M%S)
 

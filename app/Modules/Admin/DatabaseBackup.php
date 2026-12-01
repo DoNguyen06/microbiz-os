@@ -50,9 +50,13 @@ final class DatabaseBackup
                 throw new RuntimeException("Cannot read backup {$file} for the off-site copy.");
             }
             try {
-                Storage::disk($disk)->put('backups/'.basename($file), $stream);
+                // The s3 disk is configured not to throw, so check the result explicitly.
+                $stored = Storage::disk($disk)->put('backups/'.basename($file), $stream);
             } finally {
                 fclose($stream);
+            }
+            if ($stored === false) {
+                throw new RuntimeException("Off-site copy to disk [{$disk}] failed; the local backup is kept at {$file}.");
             }
         }
 
