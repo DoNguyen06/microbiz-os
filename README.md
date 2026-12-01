@@ -23,29 +23,7 @@ Laravel 13 · Inertia 3 + React 19 + TypeScript + Tailwind 4 · PostgreSQL · Pe
 | `docs/`                                     | PRD, kiến trúc, schema, kế hoạch                                                                                 |
 | `prototype/`                                | Prototype UI tương tác (Vite + React, dữ liệu mẫu) — nguồn để port giao diện ở Stage 2–3                         |
 
-## Cài đặt lần đầu
 
-```powershell
-composer install
-npm install
-copy .env.example .env   # nếu chưa có .env
-php artisan key:generate
-```
-
-Sửa `.env` cho PostgreSQL (tự điền mật khẩu của bạn):
-
-```
-DB_CONNECTION=pgsql
-DB_HOST=127.0.0.1
-DB_PORT=5432
-DB_DATABASE=microbiz_os
-DB_USERNAME=postgres
-DB_PASSWORD=...
-```
-
-```powershell
-php artisan migrate
-composer run dev        # Laravel + Vite
 ```
 
 ## Kiểm tra chất lượng
