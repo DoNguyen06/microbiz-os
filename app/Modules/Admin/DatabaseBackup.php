@@ -19,7 +19,7 @@ final class DatabaseBackup
     /** @return string absolute path of the new dump */
     public function run(): string
     {
-        $connection = config('database.default');
+        $connection = config('microbiz.backup.connection') ?: config('database.default');
         $db = config("database.connections.{$connection}");
         if (($db['driver'] ?? null) !== 'pgsql') {
             throw new RuntimeException("Backups support PostgreSQL only (current driver: {$db['driver']}).");

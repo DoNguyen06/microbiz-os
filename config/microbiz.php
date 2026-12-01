@@ -7,6 +7,8 @@ return [
     ],
 
     'backup' => [
+        // Database connection to back up (defaults to the app's default connection).
+        'connection' => env('BACKUP_CONNECTION'),
         // Where dumps are written first (always local), and how many days to keep them.
         'path' => storage_path('app/backups'),
         'keep_days' => (int) env('BACKUP_KEEP_DAYS', 14),

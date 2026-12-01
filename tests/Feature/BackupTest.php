@@ -33,7 +33,19 @@ it('prunes only its own backups older than the retention window', function () {
 });
 
 it('refuses to back up anything but PostgreSQL and reports failure', function () {
+    config(['microbiz.backup.connection' => 'sqlite']);
+
     $this->artisan('microbiz:backup')->assertFailed();
+});
+
+it('reports failure and leaves no empty file when pg_dump fails', function () {
+    config([
+        'microbiz.backup.connection' => 'pgsql',
+        'microbiz.backup.pg_dump' => base_path('does-not-exist/pg_dump'),
+    ]);
+
+    $this->artisan('microbiz:backup')->assertFailed();
+    expect(File::files($this->dir))->toBe([]);
 });
 
 it('is scheduled every night', function () {
