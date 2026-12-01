@@ -1,4 +1,4 @@
-import { Head, router, usePage } from '@inertiajs/react';
+import { Head, Link, router, usePage } from '@inertiajs/react';
 import {
     ChevronLeft,
     ChevronRight,
@@ -6,7 +6,9 @@ import {
     Plus,
     Search,
     Smartphone,
+    Upload,
     Wallet,
+    Download,
 } from 'lucide-react';
 import { useEffect, useMemo, useState } from 'react';
 import { QuickAdd } from '@/components/ledger/quick-add';
@@ -18,7 +20,14 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { useT } from '@/lib/i18n';
 import { addMonths, monthLabel } from '@/lib/money';
+import { transactions as exportTransactions } from '@/routes/workspace/exports';
+import { create as importCreate } from '@/routes/workspace/imports';
 import { index as transactionsIndex } from '@/routes/workspace/transactions';
+
+function lastDayOf(month: string): string {
+    const [y, m] = month.split('-').map(Number);
+    return new Date(Date.UTC(y, m, 0)).toISOString().slice(0, 10);
+}
 import type { LedgerOptions, LedgerTransaction } from '@/types/ledger';
 
 type Filter = 'all' | 'income' | 'expense' | 'open';
@@ -80,6 +89,7 @@ export default function TransactionsIndex({
 
     const selected = transactions.find((x) => x.id === selectedId) ?? null;
     const currentMonth = workspace.today.slice(0, 7);
+    const ws = { workspace: workspace.slug };
 
     const dayLabel = (d: string) => {
         const [y, m, dd] = d.split('-').map(Number);
@@ -136,6 +146,32 @@ export default function TransactionsIndex({
                                     <ChevronRight />
                                 </Button>
                             </div>
+                        )}
+                        <Button variant="outline" asChild>
+                            <a
+                                href={exportTransactions.url(ws, {
+                                    query: {
+                                        from: `${filters.month}-01`,
+                                        to: lastDayOf(filters.month),
+                                    },
+                                })}
+                                data-test="export-csv"
+                            >
+                                <Download />
+                                <span className="hidden sm:inline">
+                                    {t('export_csv')}
+                                </span>
+                            </a>
+                        </Button>
+                        {workspace.canWrite && (
+                            <Button variant="outline" asChild>
+                                <Link href={importCreate.url(ws)}>
+                                    <Upload />
+                                    <span className="hidden sm:inline">
+                                        {t('import_csv')}
+                                    </span>
+                                </Link>
+                            </Button>
                         )}
                         {workspace.canWrite && (
                             <Button

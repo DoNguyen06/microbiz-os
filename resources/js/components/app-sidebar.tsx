@@ -6,11 +6,15 @@ import {
     FileText,
     LayoutDashboard,
     Plus,
+    FolderKanban,
     LifeBuoy,
     ShieldCheck,
+    Users,
     Wallet,
 } from 'lucide-react';
 import { overview as adminOverview } from '@/routes/admin';
+import { index as contactsIndex } from '@/routes/workspace/contacts';
+import { index as projectsIndex } from '@/routes/workspace/projects';
 import { show as supportShow } from '@/routes/workspace/support';
 import AppLogo from '@/components/app-logo';
 import { NavMain } from '@/components/nav-main';
@@ -130,6 +134,16 @@ export function AppSidebar() {
                   icon: ArrowLeftRight,
               },
               { title: t('nav_cash_flow'), href: cashFlow(ws), icon: Wallet },
+              {
+                  title: t('nav_contacts'),
+                  href: contactsIndex(ws),
+                  icon: Users,
+              },
+              {
+                  title: t('nav_projects'),
+                  href: projectsIndex(ws),
+                  icon: FolderKanban,
+              },
               { title: t('nav_reports'), href: reports(ws), icon: FileText },
               {
                   title: t('nav_support'),

@@ -1,5 +1,5 @@
 import { Head, router, usePage } from '@inertiajs/react';
-import { ChevronLeft, ChevronRight, Info } from 'lucide-react';
+import { ChevronLeft, ChevronRight, Download, Info } from 'lucide-react';
 import { ShareBars } from '@/components/ledger/charts';
 import { Segmented } from '@/components/ledger/segmented';
 import { useMoney } from '@/components/ledger/use-money';
@@ -8,6 +8,7 @@ import { useT } from '@/lib/i18n';
 import { addDays, addMonths, formatDate } from '@/lib/money';
 import { cn } from '@/lib/utils';
 import { reports } from '@/routes/workspace';
+import { transactions as exportTransactions } from '@/routes/workspace/exports';
 
 type Period = 'day' | 'week' | 'month';
 type Row = { category: string; total: number; count: number };
@@ -75,9 +76,23 @@ export default function Reports({
         <>
             <Head title={t('nav_reports')} />
             <div className="mx-auto w-full max-w-6xl space-y-4 p-4 md:p-6">
-                <h1 className="text-2xl font-semibold tracking-tight">
-                    {t('nav_reports')}
-                </h1>
+                <div className="flex flex-wrap items-center justify-between gap-3">
+                    <h1 className="text-2xl font-semibold tracking-tight">
+                        {t('nav_reports')}
+                    </h1>
+                    <Button variant="outline" asChild>
+                        <a
+                            href={exportTransactions.url(
+                                { workspace: workspace.slug },
+                                { query: { from: range.from, to: range.to } },
+                            )}
+                            data-test="export-report-csv"
+                        >
+                            <Download />
+                            {t('export_csv')}
+                        </a>
+                    </Button>
+                </div>
 
                 <div className="flex flex-wrap items-center gap-3">
                     <Segmented

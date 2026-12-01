@@ -22,6 +22,7 @@ import { useAppearance } from '@/hooks/use-appearance';
 import { useClipboard } from '@/hooks/use-clipboard';
 import { OTP_MAX_LENGTH } from '@/hooks/use-two-factor-auth';
 import { confirm } from '@/routes/two-factor';
+import { tr } from '@/lib/tr';
 
 function GridScanIcon() {
     return (
@@ -97,14 +98,14 @@ function TwoFactorSetupStep({
 
                     <div className="flex w-full space-x-5">
                         <Button className="w-full" onClick={onNextStep}>
-                            {buttonText}
+                            {tr(buttonText)}
                         </Button>
                     </div>
 
                     <div className="relative flex w-full items-center justify-center">
                         <div className="absolute inset-0 top-1/2 h-px w-full bg-border" />
                         <span className="relative bg-card px-2 py-1">
-                            or, enter the code manually
+                            {tr('or, enter the code manually')}
                         </span>
                     </div>
 
@@ -210,7 +211,7 @@ function TwoFactorVerificationStep({
                                 onClick={onBack}
                                 disabled={processing}
                             >
-                                Back
+                                {tr('Back')}
                             </Button>
                             <Button
                                 type="submit"
@@ -219,7 +220,7 @@ function TwoFactorVerificationStep({
                                     processing || code.length < OTP_MAX_LENGTH
                                 }
                             >
-                                Confirm
+                                {tr('Confirm')}
                             </Button>
                         </div>
                     </div>
@@ -327,9 +328,9 @@ export default function TwoFactorSetupModal({
             <DialogContent className="sm:max-w-md">
                 <DialogHeader className="flex items-center justify-center">
                     <GridScanIcon />
-                    <DialogTitle>{modalConfig.title}</DialogTitle>
+                    <DialogTitle>{tr(modalConfig.title)}</DialogTitle>
                     <DialogDescription className="text-center">
-                        {modalConfig.description}
+                        {tr(modalConfig.description)}
                     </DialogDescription>
                 </DialogHeader>
 

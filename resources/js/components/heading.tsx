@@ -1,3 +1,4 @@
+import { tr } from '@/lib/tr';
 export default function Heading({
     title,
     description,
@@ -16,10 +17,12 @@ export default function Heading({
                         : 'text-xl font-semibold tracking-tight'
                 }
             >
-                {title}
+                {tr(title)}
             </h2>
             {description && (
-                <p className="text-sm text-muted-foreground">{description}</p>
+                <p className="text-sm text-muted-foreground">
+                    {description ? tr(description) : null}
+                </p>
             )}
         </header>
     );

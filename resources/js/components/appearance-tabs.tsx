@@ -4,6 +4,7 @@ import type { HTMLAttributes } from 'react';
 import type { Appearance } from '@/hooks/use-appearance';
 import { useAppearance } from '@/hooks/use-appearance';
 import { cn } from '@/lib/utils';
+import { tr } from '@/lib/tr';
 
 export default function AppearanceToggleTab({
     className = '',
@@ -37,7 +38,7 @@ export default function AppearanceToggleTab({
                     )}
                 >
                     <Icon className="-ml-1 h-4 w-4" />
-                    <span className="ml-1.5 text-sm">{label}</span>
+                    <span className="ml-1.5 text-sm">{tr(label)}</span>
                 </button>
             ))}
         </div>

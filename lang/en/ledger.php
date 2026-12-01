@@ -32,5 +32,10 @@ return [
         'to_account_id' => 'destination account',
         'description' => 'description',
         'reason' => 'reason',
+        'name' => 'name',
+        'phone' => 'phone',
+        'budget' => 'budget',
+        'starts_on' => 'start date',
+        'ends_on' => 'end date',
     ],
 ];

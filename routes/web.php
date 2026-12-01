@@ -7,7 +7,10 @@ use App\Http\Controllers\HomeController;
 use App\Http\Controllers\OnboardingController;
 use App\Http\Controllers\Workspace\CashFlowController;
 use App\Http\Controllers\Workspace\CashMovementController;
+use App\Http\Controllers\Workspace\ContactController;
+use App\Http\Controllers\Workspace\CsvController;
 use App\Http\Controllers\Workspace\DashboardController;
+use App\Http\Controllers\Workspace\ProjectController;
 use App\Http\Controllers\Workspace\ReportController;
 use App\Http\Controllers\Workspace\SupportAccessController;
 use App\Http\Controllers\Workspace\TransactionController;
@@ -43,6 +46,20 @@ Route::middleware(['auth', 'verified'])->group(function () {
 
             Route::post('transfers', [CashMovementController::class, 'transfer'])->name('transfers.store');
             Route::post('owner-movements', [CashMovementController::class, 'owner'])->name('owner-movements.store');
+
+            Route::get('contacts', [ContactController::class, 'index'])->name('contacts.index');
+            Route::post('contacts', [ContactController::class, 'store'])->name('contacts.store');
+            Route::put('contacts/{contact}', [ContactController::class, 'update'])->name('contacts.update');
+            Route::get('projects', [ProjectController::class, 'index'])->name('projects.index');
+            Route::post('projects', [ProjectController::class, 'store'])->name('projects.store');
+            Route::put('projects/{project}', [ProjectController::class, 'update'])->name('projects.update');
+
+            Route::get('exports/transactions', [CsvController::class, 'export'])->name('exports.transactions');
+            Route::get('imports/template', [CsvController::class, 'template'])->name('imports.template');
+            Route::get('imports', [CsvController::class, 'create'])->name('imports.create');
+            Route::post('imports', [CsvController::class, 'analyse'])->middleware('throttle:20,1')->name('imports.analyse');
+            Route::get('imports/{token}', [CsvController::class, 'show'])->name('imports.show');
+            Route::post('imports/{token}', [CsvController::class, 'store'])->name('imports.store');
 
             Route::get('settings/support', [SupportAccessController::class, 'show'])->name('support.show');
             Route::post('settings/support', [SupportAccessController::class, 'store'])->name('support.grant');

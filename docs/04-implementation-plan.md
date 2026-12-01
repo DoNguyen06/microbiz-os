@@ -52,10 +52,15 @@ Admin hệ thống (chủ SaaS) **khác** owner/admin của từng doanh nghiệ
 - [x] Mọi lần admin xem số liệu được ghi vào `platform_audit_logs` **và** nhật ký của doanh nghiệp — chủ doanh nghiệp thấy ai đã xem, lúc nào
 - [ ] Sau này: lượt dùng AI (Stage 6), gói cước (Stage 5), hỗ trợ chuyển chủ sở hữu, nhật ký đăng nhập
 
-## Stage 4 — Khách hàng, Dự án, CSV
+## Stage 4 — Khách hàng, Dự án, CSV ✅
 
-- CRUD contacts/projects, `ProjectProfitabilityQuery`, công nợ theo khách.
-- Export CSV (queue, UTF-8 BOM, chống CSV injection); Import CSV có bước xem trước + chống trùng.
+- [x] Khách hàng & nhà cung cấp: tạo/sửa/lưu trữ, tìm kiếm, đã bán, còn nợ bạn, quá hạn, bạn còn nợ
+- [x] Dự án: tạo/sửa (ngân sách gõ "45tr", trạng thái, ngày), doanh thu / chi phí / lợi nhuận / % đã thu / % ngân sách
+- [x] Xuất CSV giao dịch theo kỳ (UTF-8 BOM cho Excel, chống chèn công thức `=+-@`), từ trang Giao dịch và Báo cáo
+- [x] Nhập CSV 2 bước: xem trước (tiêu đề cột Việt/Anh, ngày d/m/Y, số tiền "1,5tr", dấu `,` hoặc `;`) → xác nhận; báo lỗi từng dòng, cảnh báo, phát hiện trùng (trong file và với dữ liệu đã có); file mẫu tải về; nhập lại được chính file đã xuất
+- [x] Trang đăng nhập/đăng ký/cài đặt/2FA/passkey bằng tiếng Việt (`resources/js/lib/tr.ts`), thông báo lỗi đăng nhập tiếng Việt, nút đổi ngôn ngữ Việt/Anh trong Cài đặt hồ sơ
+- [x] `php artisan db:seed --class=DemoSeeder`: 6 tháng dữ liệu mẫu cho "Mộc Coffee (demo)" và "Linh Studio (demo)"
+- [ ] Sau này: xuất CSV chạy nền (queue) khi dữ liệu rất lớn
 
 ## Stage 5 — Hardening & Deploy
 

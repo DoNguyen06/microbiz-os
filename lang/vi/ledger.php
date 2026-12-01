@@ -32,5 +32,10 @@ return [
         'to_account_id' => 'tài khoản nhận',
         'description' => 'mô tả',
         'reason' => 'lý do',
+        'name' => 'tên',
+        'phone' => 'điện thoại',
+        'budget' => 'ngân sách',
+        'starts_on' => 'ngày bắt đầu',
+        'ends_on' => 'ngày kết thúc',
     ],
 ];
